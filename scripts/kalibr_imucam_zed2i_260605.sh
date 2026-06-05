@@ -1,0 +1,1 @@
+rosrun kalibr kalibr_calibrate_imu_camera --bag bags/zed2i_raw_calib_aprilgrid_ros1_260605.bag --cam bags/zed2i_raw_calib_aprilgrid_ros1_260605-camchain.yaml --imu bags/zed2i_raw_calib_aprilgrid_ros1_260605-imu.yaml --target configs/aprilgrid_6x6_0356m_030spacing.yaml

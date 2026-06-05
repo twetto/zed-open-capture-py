@@ -1,0 +1,1 @@
+rosrun kalibr kalibr_calibrate_cameras --bag bags/zed2i_raw_calib_aprilgrid_ros1_260605.bag --topics /cam0/image_raw /cam1/image_raw --models pinhole-radtan pinhole-radtan --target configs/aprilgrid_6x6_0356m_030spacing.yaml --approx-sync 0.001 --bag-freq 4.0 --show-extraction
