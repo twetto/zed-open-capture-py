@@ -242,6 +242,7 @@ def main() -> int:
     stereo_tmp = None
     visualiser = None
     use_stereo = stereo_enabled(args.config)
+    print("Preview: displaying Rudolf-V preprocessed frames")
     if args.config:
         camera = make_echo_camera(fx, fy, cx, cy, dist_model, dist_coeffs)
         vio = echo_li.VIOFilter(args.config, camera)
@@ -362,6 +363,11 @@ def main() -> int:
             right_gray = cv2.cvtColor(right, cv2.COLOR_BGR2GRAY) if stereo else None
 
             features, stats = tracker.process(gray)
+            preview_gray = tracker.preprocessed_image()
+            if preview_gray is None:
+                preview_gray = gray
+            else:
+                preview_gray = np.asarray(preview_gray)
             frame_count += 1
 
             priors = None
@@ -410,7 +416,7 @@ def main() -> int:
                 print(msg)
 
             if show:
-                vis = draw_features(gray, features, frame_count, stats, fps_disp)
+                vis = draw_features(preview_gray, features, frame_count, stats, fps_disp)
                 cv2.imshow("ECHO-LI ZED Tracking", vis)
                 key = cv2.waitKey(1) & 0xFF
                 if key == ord("q") or key == 27:
